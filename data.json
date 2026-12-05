@@ -126,5 +126,22 @@
    ]
   }
  },
- "products": []
+ "products": [
+  {
+   "id": "P001",
+   "name": "Bikerboy Key Chain",
+   "category": "",
+   "price": 55000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 69.72,
+   "size": null,
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-a583e45ffb.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-05",
+   "moments": []
+  }
+ ]
 }
