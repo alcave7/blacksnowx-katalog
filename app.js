@@ -192,13 +192,14 @@ function openProduct(id) {
 }
 
 function shareProduct(p) {
-  const url = location.origin + location.pathname + '#p=' + encodeURIComponent(p.id);
+  const url = shopUrl() + '#p=' + encodeURIComponent(p.id);
   const text = `${p.name} dari ${D.shop.name}, ${S.rp(p.price)}. Bisa pre-order:`;
   if (navigator.share) navigator.share({ title: p.name, text, url }).catch(() => {});
   else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
 }
 
-const shopUrl = () => location.origin + location.pathname;
+// selalu alamat katalog online (og:url), juga saat dibuka dari pratinjau admin di laptop
+const shopUrl = () => document.querySelector('meta[property="og:url"]')?.content || location.origin + location.pathname;
 function shareShop() {
   const text = `Lihat deh, gantungan kunci 3D yang bisa pakai nama sendiri 🔑 Cocok buat kado atau barengan satu geng. Katalog ${D.shop.name}:`;
   if (navigator.share) navigator.share({ title: D.shop.name, text, url: shopUrl() }).catch(() => {});
