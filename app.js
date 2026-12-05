@@ -200,7 +200,7 @@ function shareProduct(p) {
 
 const shopUrl = () => location.origin + location.pathname;
 function shareShop() {
-  const text = `${D.shop.name}: gantungan kunci & mainan 3D, bisa pakai nama sendiri. Lihat katalognya:`;
+  const text = `Lihat deh, gantungan kunci 3D yang bisa pakai nama sendiri 🔑 Cocok buat kado atau barengan satu geng. Katalog ${D.shop.name}:`;
   if (navigator.share) navigator.share({ title: D.shop.name, text, url: shopUrl() }).catch(() => {});
   else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + shopUrl()), '_blank', 'noopener');
 }
