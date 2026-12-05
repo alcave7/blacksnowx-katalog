@@ -23,7 +23,7 @@ async function init() {
   cart = store.get('bsx-cart', []).filter(l => byId[l.id] && l.qty > 0); // produk yang sudah dihapus dibuang
   ship = store.get('bsx-ship', { method: 'reguler', zone: null });
   moments = S.activeMoments(D.shop.moments, D.products);
-  renderHero(); renderBatch(); renderMoments(); renderOccasions(); renderLists(); renderTesti(); renderBar();
+  renderHero(); renderBatch(); renderMoments(); renderPromo(); renderOccasions(); renderLists(); renderTesti(); renderBar();
   $('#origin').textContent = D.shop.origin || 'Cibubur';
   openFromHash();
 }
@@ -56,19 +56,43 @@ function renderBatch() {
   tick(); setInterval(tick, 30000);
 }
 
+// Semua kategori dari admin tampil (yang kosong juga), jadi produk baru langsung masuk ke tempatnya.
 function renderOccasions() {
-  const cats = (D.shop.categories || []).map(c => ({ ...c, cover: D.products.find(p => p.category === c.id && photo(p)) }))
-    .filter(c => D.products.some(p => p.category === c.id));
-  if (!cats.length) return;
-  $('#occasionWrap').hidden = false;
-  $('#occasions').innerHTML = cats.map(c => `<button class="occ" data-cat="${esc(c.id)}" aria-pressed="false">
-    ${c.cover ? `<img src="${img(photo(c.cover))}" alt="" loading="lazy">` : ''}<span>${esc(c.name)}</span></button>`).join('');
-  $('#occasions').onclick = e => {
-    const b = e.target.closest('.occ'); if (!b) return;
-    filter = filter === b.dataset.cat ? null : b.dataset.cat;
-    renderLists(); $('#semua').scrollIntoView(); $('#semua').focus({ preventScroll: true });
+  const promos = D.products.filter(onSale).length;
+  const cats = [{ id: '', name: 'Semua' }, ...(promos ? [{ id: PROMO, name: 'Promo' }] : []), ...(D.shop.categories || [])];
+  $('#cats').innerHTML = cats.map(c => {
+    const n = c.id === PROMO ? promos : c.id ? D.products.filter(p => p.category === c.id).length : D.products.length;
+    return `<button class="cat" data-cat="${esc(c.id)}" aria-pressed="false">${esc(c.name)}<small>${n}</small></button>`;
+  }).join('');
+  $('#cats').onclick = e => {
+    const b = e.target.closest('.cat'); if (!b) return;
+    filter = b.dataset.cat || null; renderLists();
   };
+  $('#sort').onchange = $('#band').onchange = renderLists;
 }
+
+const PROMO = '__promo';
+const onSale = p => p.priceNormal > p.price;
+const priceHtml = p => (onSale(p) ? `<s>${S.rp(p.priceNormal)}</s> ` : '') + S.rp(p.price);
+
+// produk berdiskon + promo belanja aktif; tersembunyi bila belum ada
+function renderPromo() {
+  const sale = D.products.filter(onSale);
+  const now = new Date().toISOString().slice(0, 10);
+  const deals = (D.shop.promos || []).filter(pr => !(pr.start && now < pr.start) && !(pr.end && now > pr.end));
+  if (!sale.length && !deals.length) return;
+  $('#promoWrap').hidden = false;
+  $('#deals').innerHTML = deals.map(pr => `<li><b>${esc(pr.name || 'Promo belanja')}</b>
+    ${pr.cond.type === 'pcs' ? `beli ${pr.cond.value} pcs` : `belanja ${S.rp(pr.cond.value)}`}, ${esc(S.describeReward(pr, D.products))}</li>`).join('');
+  $('#promo').innerHTML = sale.map(card).join('');
+}
+
+const SORTS = {
+  new: (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')),
+  cheap: (a, b) => a.price - b.price,
+  pricey: (a, b) => b.price - a.price,
+  best: (a, b) => (b.bestseller | 0) - (a.bestseller | 0) || a.price - b.price,
+};
 
 function renderMoments() {
   if (!moments.length) return;
@@ -82,28 +106,33 @@ function renderMoments() {
 
 function card(p) {
   const mo = moments.find(m => (p.moments || []).includes(m.id));
-  const badges = [mo && `<span class="badge moment">${esc(mo.name)}</span>`,p.bestseller && '<span class="badge hot">Terlaris</span>', S.isNew(p) && '<span class="badge new">Baru</span>',
+  const badges = [onSale(p) && `<span class="badge sale">-${Math.round(100 - p.price / p.priceNormal * 100)}%</span>`, mo &&`<span class="badge moment">${esc(mo.name)}</span>`,p.bestseller && '<span class="badge hot">Terlaris</span>', S.isNew(p) && '<span class="badge new">Baru</span>',
     p.customName && '<span class="badge">Bisa nama</span>'].filter(Boolean).slice(0, 2).join(''); // maks. 2 label supaya foto tidak tertutup
   const size = p.size ? `${p.size.map(v => +(v / 10).toFixed(1)).join('×')} cm` : '';
   return `<button class="card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${S.rp(p.price)}">
     <div class="ph">${photo(p) ? `<img src="${img(photo(p))}" alt="" loading="lazy">` : '<span class="noimg">Foto menyusul</span>'}
-      <div class="badges">${badges}</div><span class="price">${S.rp(p.price)}</span>
+      <div class="badges">${badges}</div><span class="price">${priceHtml(p)}</span>
       <span class="addbtn" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></div>
     <div class="name">${esc(p.name)}<small>${[size, p.grams ? `${Math.round(p.grams)} g` : ''].filter(Boolean).join(', ')}</small></div></button>`;
 }
 
 function renderLists() {
   const best = D.products.filter(p => p.bestseller).slice(0, 4);
-  $('#bestWrap').hidden = !best.length || !!filter || !!query;
+  $('#bestWrap').hidden = !best.length || !!filter || !!query || !!$('#band').value;
   $('#best').innerHTML = best.map(card).join('');
   const q = query.toLowerCase();
-  const list = D.products.filter(p => (!filter || p.category === filter) && (!q || p.name.toLowerCase().includes(q)));
+  const [lo, hi] = ($('#band').value || '0-').split('-').map(v => (v === '' ? Infinity : +v));
+  const list = D.products.filter(p => (!filter || (filter === PROMO ? onSale(p) : p.category === filter)) &&(!q || p.name.toLowerCase().includes(q))
+    && p.price >= lo && p.price < hi).sort(SORTS[$('#sort').value] || SORTS.new);
   $('#grid').innerHTML = list.map(card).join('');
   $('#empty').hidden = list.length > 0;
   const cat = (D.shop.categories || []).find(c => c.id === filter);
-  $('#allTitle').textContent = cat ? `Kado untuk ${cat.name.toLowerCase()}` : 'Semua produk';
-  $('#clearFilter').hidden = !filter;
-  document.querySelectorAll('.occ').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === filter));
+  $('#empty').textContent = cat && !D.products.some(p => p.category === filter)
+    ? `Produk ${cat.name.toLowerCase()} segera hadir. Mau pesan duluan? Tanya kami lewat WhatsApp.`
+    : 'Belum ada produk yang cocok. Coba kata lain atau tanya kami lewat WhatsApp.';
+  $('#allTitle').textContent = filter === PROMO ? 'Lagi promo' : cat ? cat.name : 'Semua produk';
+  $('#clearFilter').hidden = !filter && !$('#band').value;
+  document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-pressed', (b.dataset.cat || null) === filter));
 }
 
 function renderTesti() {
@@ -125,7 +154,7 @@ function openProduct(id) {
     <div class="galwrap"><div class="gal">${pics.map((f, i) => `<img src="${img(f)}" alt="${esc(p.name)} foto ${i + 1}">`).join('') || '<div class="ph"><span class="noimg">Foto menyusul</span></div>'}</div>
       ${pics.length > 1 ? `<span class="galcount">geser, ${pics.length} foto</span>` : ''}
       <button type="button" class="btn light share" id="shareBtn"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Kirim ke grup</button></div>
-    <div class="ptitle"><h2 id="pTitle">${esc(p.name)}</h2><b>${S.rp(p.price)}</b></div>
+    <div class="ptitle"><h2 id="pTitle">${esc(p.name)}</h2><b>${priceHtml(p)}</b></div>
     <p class="facts">${esc(facts)}</p>
     ${colors.length ? `<fieldset><legend>Pilih warna</legend><div class="colors">${colors.map((c, i) => `<label>
       <input type="radio" name="color" value="${esc(c.name)}" ${i ? '' : 'checked'}><span class="spool" style="--c:${esc(c.hex)}"></span><span>${esc(c.name)}</span></label>`).join('')}</div></fieldset>` : ''}
@@ -134,13 +163,18 @@ function openProduct(id) {
     <div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="Kurangi"><svg class="i"><use href="#i-minus"/></svg></button>
       <output name="qty">1</output><button type="button" data-q="1" aria-label="Tambah"><svg class="i"><use href="#i-plus"/></svg></button></div>
       <button type="submit" class="btn dark" id="addBtn"></button></div>
+    <p class="runtotal" id="runTotal" aria-live="polite"></p>
     <button type="button" class="link ask" id="askProduct">Tanya dulu soal produk ini lewat WhatsApp</button>
     <button type="button" class="close" id="pClose" aria-label="Tutup" style="position:absolute;top:12px;left:12px"><svg class="i"><use href="#i-x"/></svg></button>
   </form>`;
   const f = dlg.querySelector('form');
   let qty = 1;
   const price = () => S.unitPrice(p, { name: (f.custom && f.custom.value.trim()) || '' }) * qty;
-  const upd = () => { f.qty.value = qty; $('#addBtn').textContent = `Tambah · ${S.rp(price())}`; };
+  const have = summary().subtotal;
+  const upd = () => {
+    f.qty.value = qty; $('#addBtn').textContent = `Tambah · ${S.rp(price())}`;
+    $('#runTotal').innerHTML = `Total belanja jadi <b>${S.rp(have + price())}</b>` + (have ? ` (sudah ada ${S.rp(have)} di pesanan)` : '');
+  };
   f.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { qty = Math.min(99, Math.max(1, qty + +b.dataset.q)); upd(); });
   if (f.custom) f.custom.oninput = upd;
   $('#pClose').onclick = () => dlg.close();
@@ -162,6 +196,17 @@ function shareProduct(p) {
   const text = `${p.name} dari ${D.shop.name}, ${S.rp(p.price)}. Bisa pre-order:`;
   if (navigator.share) navigator.share({ title: p.name, text, url }).catch(() => {});
   else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+}
+
+const shopUrl = () => location.origin + location.pathname;
+function shareShop() {
+  const text = `${D.shop.name}: gantungan kunci & mainan 3D, bisa pakai nama sendiri. Lihat katalognya:`;
+  if (navigator.share) navigator.share({ title: D.shop.name, text, url: shopUrl() }).catch(() => {});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + shopUrl()), '_blank', 'noopener');
+}
+async function copyLink() {
+  try { await navigator.clipboard.writeText(shopUrl()); toast('Link katalog disalin'); }
+  catch { prompt('Salin link katalog ini:', shopUrl()); }
 }
 
 function openFromHash() {
@@ -259,9 +304,11 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id);
 });
 $('#openCart').onclick = () => { renderCart(); $('#cartDlg').showModal(); };
-$('#clearFilter').onclick = () => { filter = null; renderLists(); };
+$('#clearFilter').onclick = () => { filter = null; $('#band').value = ''; renderLists(); };
 $('#openSearch').onclick = () => { $('#searchBox').hidden = false; $('#semua').scrollIntoView(); $('#q').focus({ preventScroll: true }); };
 $('#q').oninput = e => { query = e.target.value.trim(); renderLists(); };
+$('#shareTop').onclick = $('#shareBottom').onclick = shareShop;
+$('#copyLink').onclick = copyLink;
 $('#askWa').onclick = () => openWa(`Halo ${D.shop.name}, saya mau tanya soal produk pre-order.`);
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); })); // ketuk latar = tutup
 window.addEventListener('hashchange', openFromHash);

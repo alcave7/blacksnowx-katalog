@@ -7,7 +7,7 @@
 <meta name="description" content="Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu. Pesan lewat WhatsApp.">
 <meta property="og:title" content="BlackSnowX · Print it. Name it. Love it.">
 <meta property="og:description" content="Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F4F8FC">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -28,18 +28,21 @@
 
 <header class="top">
   <a class="logo" href="#" aria-label="BlackSnowX, ke atas"><img src="img/logo.svg" alt="" width="28" height="28"><span>BlackSnowX</span></a>
-  <button class="iconbtn" id="openSearch" aria-label="Cari produk"><svg class="i"><use href="#i-search"/></svg></button>
+  <div class="topbtns">
+    <button class="pill" id="shareTop"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Bagikan</button>
+    <button class="iconbtn" id="openSearch" aria-label="Cari produk"><svg class="i"><use href="#i-search"/></svg></button>
+  </div>
 </header>
 
 <main>
   <section class="hero" id="hero" aria-labelledby="heroTitle">
-    <img id="heroImg" alt="" fetchpriority="high">
+    <div class="hero-stage"><img id="heroImg" alt="" fetchpriority="high" width="1200" height="1200"></div>
     <div class="hero-copy">
       <span class="hero-moment" id="heroMoment" hidden></span>
       <h1 id="heroTitle"></h1>
       <p id="heroSub"></p>
       <div class="hero-row">
-        <a class="btn light" href="#semua">Lihat koleksi</a>
+        <a class="btn dark" href="#semua">Lihat koleksi</a>
         <span class="from" id="heroFrom"></span>
       </div>
     </div>
@@ -53,9 +56,11 @@
 
   <div id="moments"></div>
 
-  <section id="occasionWrap" hidden>
-    <h2 class="sec">Cari kado untuk…</h2>
-    <div class="occasions" id="occasions"></div>
+  <!-- tampil sendiri bila ada produk berdiskon (isi "Diskon promo %" di admin) atau promo belanja aktif -->
+  <section class="promo" id="promoWrap" hidden>
+    <h2 class="sec">Lagi promo</h2>
+    <ul class="deals" id="deals"></ul>
+    <div class="grid" id="promo"></div>
   </section>
 
   <section id="bestWrap" hidden>
@@ -72,6 +77,17 @@
       <label for="q" class="sr">Cari produk</label>
       <input id="q" type="search" placeholder="Cari gantungan, clicker, nama…" autocomplete="off">
     </div>
+    <div class="toolbar">
+      <div class="cats" id="cats" role="group" aria-label="Kategori"></div>
+      <div class="pick">
+        <label><span class="sr">Urutkan</span><select id="sort">
+          <option value="new">Terbaru</option><option value="cheap">Harga termurah</option>
+          <option value="pricey">Harga termahal</option><option value="best">Terlaris</option></select></label>
+        <label><span class="sr">Rentang harga</span><select id="band">
+          <option value="">Semua harga</option><option value="0-25000">Di bawah Rp25.000</option>
+          <option value="25000-50000">Rp25.000 – Rp50.000</option><option value="50000-">Di atas Rp50.000</option></select></label>
+      </div>
+    </div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Belum ada produk yang cocok. Coba kata lain atau tanya kami lewat WhatsApp.</p>
   </section>
@@ -79,6 +95,15 @@
   <section id="testiWrap" hidden>
     <h2 class="sec">Kata pembeli</h2>
     <div class="testi" id="testi"></div>
+  </section>
+
+  <section class="invite" aria-labelledby="inviteTitle">
+    <h2 id="inviteTitle">Pesan bareng teman, lebih hemat</h2>
+    <p>Kirim katalog ini ke grup kelas, kantor atau komunitas. Makin banyak yang ikut, makin cepat dapat promo belanja.</p>
+    <div class="invite-row">
+      <button class="btn dark" id="shareBottom"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Bagikan katalog</button>
+      <button class="btn ghost" id="copyLink">Salin link</button>
+    </div>
   </section>
 
   <footer class="foot">
@@ -89,7 +114,7 @@
 
 <div class="cartbar" id="cartbar" hidden>
   <span class="bag"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><b id="barCount">0</b></span>
-  <span class="bartot"><b id="barTotal">Rp0</b><small id="barHint"></small></span>
+  <span class="bartot"><small>Total belanja</small><b id="barTotal">Rp0</b><small id="barHint"></small></span>
   <button class="btn wa" id="openCart">Lihat pesanan</button>
 </div>
 

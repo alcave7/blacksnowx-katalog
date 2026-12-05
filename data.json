@@ -128,16 +128,44 @@
  },
  "products": [
   {
+   "id": "P002",
+   "name": "Tic-Tac-Toe Keychain– Mini Fidget Game",
+   "category": "",
+   "price": 18500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 21.64,
+   "size": [
+    53.4,
+    53.4,
+    11
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-70e6d950f1.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-05",
+   "moments": [
+    "natal"
+   ]
+  },
+  {
    "id": "P001",
    "name": "Bikerboy Key Chain",
-   "category": "",
+   "category": "motor",
    "price": 55000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 69.72,
-   "size": null,
+   "size": [
+    36.8,
+    30.9,
+    50.2
+   ],
    "poDays": 3,
-   "images": [],
+   "images": [
+    "cb533f6f899f.webp"
+   ],
    "preview": "pv-a583e45ffb.webp",
    "bestseller": false,
    "createdAt": "2026-12-05",
