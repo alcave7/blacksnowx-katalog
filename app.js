@@ -30,11 +30,13 @@ async function init() {
 
 function renderHero() {
   const sh = D.shop;
-  $('#heroTitle').innerHTML = esc(sh.headline || 'Print it. Name it. Love it.').replace(/\.\s+/g, '.<br>');
+  // satu kalimat = satu baris, tidak dipotong di tengah (mis. di tanda hubung "Satu-satunya")
+  $('#heroTitle').innerHTML = (sh.headline || 'Print it. Name it. Love it.').split(/(?<=\.)\s+/).map(l => `<span class="ln${l.length <= 14 ? ' nw' : ''}">${esc(l)}</span>`).join('');
   $('#heroSub').textContent = sh.sub || '';
   const hero = byId[sh.hero] && photo(byId[sh.hero]) ? byId[sh.hero]
-    : D.products.find(p => p.bestseller && photo(p)) || D.products.find(photo);
-  if (hero) { $('#heroImg').src = img(photo(hero)); $('#heroImg').alt = hero.name; } else $('#heroImg').remove();
+    : D.products.find(p => p.bestseller && photo(p)) || D.products.find(p => p.images && p.images.length) || D.products.find(photo);
+  if (sh.heroImage) { $('#heroImg').src = img(sh.heroImage); $('#heroImg').alt = 'Koleksi gantungan kunci dan mainan 3D ' + (sh.name || ''); $('#heroStage').classList.add('full'); }
+  else if (hero) { $('#heroImg').src = img(photo(hero)); $('#heroImg').alt = hero.name; } else $('#heroImg').remove();
   const prices = D.products.map(p => p.price).filter(Boolean);
   if (prices.length) $('#heroFrom').innerHTML = `mulai<b>${S.rp(Math.min(...prices))}</b>`;
 }

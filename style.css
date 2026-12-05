@@ -44,8 +44,20 @@ main { max-width: 1080px; margin: 0 auto; padding-bottom: 110px; }
 /* balok pajangan: sisi atas lebih terang, seperti alas akrilik */
 .hero-stage::before { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(#ffffff73, #ffffff26); }
 .hero-stage img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+/* gambar header buatan sendiri: tampil penuh, tanpa balok pajangan */
+.hero-stage.full::before { display: none; }
+.hero-stage.full { aspect-ratio: auto; }
+.hero-stage.full img { display: block; height: auto; }
 .hero-copy { padding: 18px 4px 8px; }
 .hero h1 { font: 800 clamp(46px, 13vw, 92px)/.9 var(--display); letter-spacing: -.04em; margin: 0; text-wrap: balance; }
+.hero h1 .ln { display: block; } .hero h1 .nw { white-space: nowrap; } /* kalimat panjang boleh pindah baris supaya tidak meluber */
+/* huruf seperti hasil cetak 3D: sisi tebal bertingkat biru es = lapisan filamen */
+.hero h1 { --l: #8FD3FF; --d: #5FB4E8; padding-bottom: .08em;
+  text-shadow: 1px 1px 0 var(--l), 2px 2px 0 var(--l), 3px 3px 0 var(--d), 4px 4px 0 var(--l), 5px 5px 0 var(--l), 6px 6px 0 var(--d), 7px 7px 0 var(--l), 8px 8px 0 var(--d), 10px 12px 18px #2b405533; }
+/* sekali saat halaman dibuka: baris muncul satu per satu, seperti dicetak lapis demi lapis */
+.hero h1 .ln { animation: printline .55s cubic-bezier(.2, .8, .2, 1) both; }
+.hero h1 .ln:nth-child(2) { animation-delay: .14s; } .hero h1 .ln:nth-child(3) { animation-delay: .28s; }
+@keyframes printline { from { opacity: 0; transform: translateY(.35em); clip-path: inset(100% 0 0 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -10% -20% 0); } }
 .hero p { margin: 14px 0 20px; color: var(--soft); font-size: 17px; max-width: 32ch; }
 .hero-row { display: flex; align-items: center; gap: 16px; }
 .from { font-size: 13px; color: var(--soft); line-height: 1.2; }
@@ -53,6 +65,7 @@ main { max-width: 1080px; margin: 0 auto; padding-bottom: 110px; }
 @media (min-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-top: 20px; }
   .hero-stage { order: 2; }
+  .hero h1 { font-size: min(6.4vw, 84px); }
 }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 14px; font-weight: 800; text-decoration: none; }

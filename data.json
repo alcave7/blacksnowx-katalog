@@ -2,10 +2,11 @@
  "shop": {
   "name": "BlackSnowX",
   "headline": "Print it. Name it. Love it.",
-  "sub": "Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu.",
+  "sub": "Pilih modelnya, tulis namamu, kami cetak 3D khusus buatmu. Nggak ada kembarannya, pas buat kado atau koleksi sendiri.",
   "origin": "Cibubur",
   "minOrder": 25000,
   "hero": "",
+  "heroImage": "306892308b14.webp",
   "categories": [
    {
     "id": "anak",
@@ -141,13 +142,13 @@
     11
    ],
    "poDays": 3,
-   "images": [],
+   "images": [
+    "440f935ca171.webp"
+   ],
    "preview": "pv-70e6d950f1.webp",
    "bestseller": false,
    "createdAt": "2026-12-05",
-   "moments": [
-    "natal"
-   ]
+   "moments": []
   },
   {
    "id": "P001",
