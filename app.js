@@ -106,7 +106,7 @@ function renderMoments() {
 
 function card(p) {
   const mo = moments.find(m => (p.moments || []).includes(m.id));
-  const badges = [onSale(p) && `<span class="badge sale">-${Math.round(100 - p.price / p.priceNormal * 100)}%</span>`, mo &&`<span class="badge moment">${esc(mo.name)}</span>`,p.bestseller && '<span class="badge hot">Terlaris</span>', S.isNew(p) && '<span class="badge new">Baru</span>',
+  const badges = [onSale(p) && `<span class="badge sale">-${Math.round(100 - p.price / p.priceNormal * 100)}%</span>`, mo &&`<span class="badge mo">${esc(mo.name)}</span>`,p.bestseller && '<span class="badge hot">Terlaris</span>', S.isNew(p) && '<span class="badge new">Baru</span>',
     p.customName && '<span class="badge">Bisa nama</span>'].filter(Boolean).slice(0, 2).join(''); // maks. 2 label supaya foto tidak tertutup
   const size = p.size ? `${p.size.map(v => +(v / 10).toFixed(1)).join('×')} cm` : '';
   return `<button class="card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${S.rp(p.price)}">

@@ -104,7 +104,7 @@ main { max-width: 1080px; margin: 0 auto; padding-bottom: 110px; }
 .ph .noimg { position: absolute; inset: 0; display: grid; place-items: center; font: 800 15px var(--display); color: var(--soft); }
 .badges { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
 .badge { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #fff; }
-.badge.moment { background: #000; color: #fff; }
+.badge.mo { background: #000; color: #fff; }
 .badge.hot { background: var(--hot); color: #fff; } .badge.new { background: var(--ice); }
 .price { position: absolute; left: 8px; bottom: 8px; background: #fff; font: 800 15px var(--display); padding: 5px 10px; border-radius: 12px; }
 .price s, .ptitle s { display: block; font: 600 12px/1.2 var(--body); color: var(--soft); }
