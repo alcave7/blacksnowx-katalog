@@ -1,0 +1,130 @@
+{
+ "shop": {
+  "name": "BlackSnowX",
+  "headline": "Print it. Name it. Love it.",
+  "sub": "Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu.",
+  "origin": "Cibubur",
+  "minOrder": 25000,
+  "hero": "",
+  "categories": [
+   {
+    "id": "anak",
+    "name": "Anak sekolah"
+   },
+   {
+    "id": "gym",
+    "name": "Anak gym & olahraga"
+   },
+   {
+    "id": "motor",
+    "name": "Pecinta motor"
+   },
+   {
+    "id": "kantor",
+    "name": "Teman kantor"
+   },
+   {
+    "id": "komunitas",
+    "name": "Komunitas"
+   }
+  ],
+  "testimonials": [],
+  "moments": [
+   {
+    "end": "2026-12-26",
+    "id": "natal",
+    "name": "Natal",
+    "start": "2026-12-01",
+    "tagline": "Kado kecil untuk Natal, bisa pakai nama penerima.",
+    "tint": "#F2D7D3"
+   },
+   {
+    "end": "2027-03-08",
+    "id": "ramadhan",
+    "name": "Ramadhan",
+    "start": "2027-02-01",
+    "tagline": "Teman ngabuburit dan hadiah buka bersama.",
+    "tint": "#D8E8DC"
+   },
+   {
+    "end": "2027-03-20",
+    "id": "lebaran",
+    "name": "Idul Fitri",
+    "start": "2027-02-20",
+    "tagline": "Isi parsel dan THR anak yang beda dari biasanya.",
+    "tint": "#F1E5C4"
+   }
+  ],
+  "wa": "NTM1Njc1NzUyMTgyNg==",
+  "batch": null,
+  "colors": [
+   {
+    "name": "Hitam",
+    "hex": "#111111"
+   },
+   {
+    "name": "Putih",
+    "hex": "#FFFFFF"
+   },
+   {
+    "name": "Merah",
+    "hex": "#E0302A"
+   },
+   {
+    "name": "Pink",
+    "hex": "#FF7EB6"
+   },
+   {
+    "name": "Kuning",
+    "hex": "#FFC42E"
+   },
+   {
+    "name": "Mint",
+    "hex": "#2EC4A0"
+   },
+   {
+    "name": "Biru",
+    "hex": "#3B6CFF"
+   }
+  ],
+  "promos": [],
+  "shipping": {
+   "packagingGrams": 100,
+   "zones": [
+    {
+     "name": "Jabodetabek",
+     "perKg": 10000
+    },
+    {
+     "name": "Jawa Barat & Banten",
+     "perKg": 13000
+    },
+    {
+     "name": "Jawa Tengah, DIY & Jawa Timur",
+     "perKg": 20000
+    },
+    {
+     "name": "Bali & Nusa Tenggara",
+     "perKg": 30000
+    },
+    {
+     "name": "Sumatra",
+     "perKg": 30000
+    },
+    {
+     "name": "Kalimantan",
+     "perKg": 38000
+    },
+    {
+     "name": "Sulawesi",
+     "perKg": 40000
+    },
+    {
+     "name": "Maluku & Papua",
+     "perKg": 70000
+    }
+   ]
+  }
+ },
+ "products": []
+}

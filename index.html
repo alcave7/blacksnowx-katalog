@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlackSnowX · Katalog Pre-Order</title>
+<meta name="description" content="Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu. Pesan lewat WhatsApp.">
+<meta property="og:title" content="BlackSnowX · Print it. Name it. Love it.">
+<meta property="og:description" content="Gantungan kunci & mainan 3D, dicetak sesuai pesanan dan bisa pakai namamu.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#semua">Lewati ke produk</a>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="BlackSnowX, ke atas"><img src="img/logo.svg" alt="" width="28" height="28"><span>BlackSnowX</span></a>
+  <button class="iconbtn" id="openSearch" aria-label="Cari produk"><svg class="i"><use href="#i-search"/></svg></button>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <img id="heroImg" alt="" fetchpriority="high">
+    <div class="hero-copy">
+      <span class="hero-moment" id="heroMoment" hidden></span>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="hero-row">
+        <a class="btn light" href="#semua">Lihat koleksi</a>
+        <span class="from" id="heroFrom"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="batch" id="batch" hidden aria-live="polite">
+    <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+    <div class="batch-text"><b id="batchName"></b><span id="batchInfo"></span></div>
+    <div class="countdown" id="countdown" aria-label="Sisa waktu pemesanan"></div>
+  </section>
+
+  <div id="moments"></div>
+
+  <section id="occasionWrap" hidden>
+    <h2 class="sec">Cari kado untuk…</h2>
+    <div class="occasions" id="occasions"></div>
+  </section>
+
+  <section id="bestWrap" hidden>
+    <h2 class="sec">Terlaris minggu ini</h2>
+    <div class="grid" id="best"></div>
+  </section>
+
+  <section id="semua" tabindex="-1">
+    <div class="sec-row">
+      <h2 class="sec" id="allTitle">Semua produk</h2>
+      <button class="link" id="clearFilter" hidden>Tampilkan semua</button>
+    </div>
+    <div class="search" id="searchBox" hidden>
+      <label for="q" class="sr">Cari produk</label>
+      <input id="q" type="search" placeholder="Cari gantungan, clicker, nama…" autocomplete="off">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Belum ada produk yang cocok. Coba kata lain atau tanya kami lewat WhatsApp.</p>
+  </section>
+
+  <section id="testiWrap" hidden>
+    <h2 class="sec">Kata pembeli</h2>
+    <div class="testi" id="testi"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Semua produk dicetak sesuai pesanan (pre-order). Dikirim dari <span id="origin">Cibubur</span>.</p>
+    <button class="btn ghost" id="askWa"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Tanya dulu lewat WhatsApp</button>
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar" hidden>
+  <span class="bag"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><b id="barCount">0</b></span>
+  <span class="bartot"><b id="barTotal">Rp0</b><small id="barHint"></small></span>
+  <button class="btn wa" id="openCart">Lihat pesanan</button>
+</div>
+
+<dialog id="productDlg" aria-labelledby="pTitle"></dialog>
+<dialog id="cartDlg" aria-labelledby="cTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="empty">Katalog ini butuh JavaScript. Hubungi kami lewat WhatsApp.</p></noscript>
+<script src="shop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
