@@ -129,6 +129,146 @@
  },
  "products": [
   {
+   "id": "P009",
+   "name": "Astronaut phone holder",
+   "category": "",
+   "price": 102500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 157.11,
+   "size": [
+    166.9,
+    173.8,
+    39.6
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-7f793f2c2c.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P008",
+   "name": "Llavero Mochila Escolar Personalizable",
+   "category": "",
+   "price": 14500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 13.26,
+   "size": [
+    56.2,
+    56.2,
+    6
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-698ac0fa10.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P007",
+   "name": "Baby Mushroom Clicker Fidget Toy",
+   "category": "",
+   "price": 76500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 104.47,
+   "size": [
+    26.3,
+    22.2,
+    24.4
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-455b21d7fd.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P006",
+   "name": "Cute Chocolate Bar Clicker Kawaii Fidget Toy",
+   "category": "",
+   "price": 52500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 82.8,
+   "size": [
+    124.4,
+    154.4,
+    18.4
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-5a2f681fbf.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P005",
+   "name": "Capybara clicker",
+   "category": "",
+   "price": 50500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 61.19,
+   "size": [
+    35,
+    39.2,
+    22.4
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-793dab3299.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P004",
+   "name": "Capybara & Baby Capy Clicker",
+   "category": "",
+   "price": 31000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 42.26,
+   "size": [
+    44.8,
+    50.2,
+    58.6
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-3c4bb1b4b9.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P003",
+   "name": "Minecraft TNT Clicker & Keychain",
+   "category": "",
+   "price": 29000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 32.48,
+   "size": [
+    73,
+    31,
+    17
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-eb91ace924.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
    "id": "P002",
    "name": "Tic-Tac-Toe Keychain– Mini Fidget Game",
    "category": "",
