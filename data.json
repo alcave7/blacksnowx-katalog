@@ -129,10 +129,250 @@
  },
  "products": [
   {
+   "id": "P021",
+   "name": "Racing Seat Phone Holder",
+   "category": "",
+   "price": 33000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 55.81,
+   "size": [
+    40.2,
+    59.7,
+    101
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-c2216dc383.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P020",
+   "name": "Sakura Fidget Keychain",
+   "category": "",
+   "price": 34000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 43.07,
+   "size": [
+    92.2,
+    98.6,
+    16
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-4e67025024.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P019",
+   "name": "Clickos Modular Edition: Build Your Own Clicker",
+   "category": "",
+   "price": 56500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 111.67,
+   "size": [
+    170,
+    234,
+    8
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-99a06ee2a2.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P018",
+   "name": "Magnetic UFO",
+   "category": "",
+   "price": 190000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 424.6,
+   "size": [
+    58.8,
+    33.2,
+    57.4
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-9c15a4fc2f.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P017",
+   "name": "Marshmallow Cocoa Clicker – Christmas Fidget",
+   "category": "",
+   "price": 15500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 14.4,
+   "size": [
+    29.1,
+    29.1,
+    27.8
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-4e095dadc6.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P016",
+   "name": "POPCORN CLICKER",
+   "category": "",
+   "price": 42500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 78.95,
+   "size": [
+    21.4,
+    21.4,
+    25.2
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-99dbfcc663.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P015",
+   "name": "Custom Name Pen Holder Personalized Desk Organizer",
+   "category": "",
+   "price": 52500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 138.19,
+   "size": [
+    206,
+    63,
+    60
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-53b1bc5605.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P014",
+   "name": "Keycaps Fidget Alphabet, Numbers, and Glyphs",
+   "category": "",
+   "price": 107000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 270.84,
+   "size": [
+    128.8,
+    119,
+    17
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-680d7086ff.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P013",
+   "name": "Cat phone stand holder. pet figurine Kitten",
+   "category": "",
+   "price": 31000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 51.42,
+   "size": [
+    70,
+    120.8,
+    110.9
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-d1199d4803.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P012",
+   "name": "沙发手机支架（无支撑打印）",
+   "category": "",
+   "price": 42000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 96.93,
+   "size": [
+    79.9,
+    68.8,
+    74.6
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-77820cfe29.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P011",
+   "name": "Hot Chocolate Clicker Fidget Toy",
+   "category": "",
+   "price": 31500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 46.86,
+   "size": [
+    32.4,
+    32.7,
+    28
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-907ebf196b.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
+   "id": "P010",
+   "name": "Clicky Sushi – Salmon Nigiri Fidget Toy",
+   "category": "anak",
+   "price": 16500,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 10,
+   "size": [
+    27.9,
+    19,
+    13.6
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-bd896e9df2.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
    "id": "P009",
    "name": "Astronaut phone holder",
-   "category": "",
-   "price": 102500,
+   "category": "kantor",
+   "price": 66000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 157.11,
@@ -151,7 +391,7 @@
   {
    "id": "P008",
    "name": "Llavero Mochila Escolar Personalizable",
-   "category": "",
+   "category": "anak",
    "price": 14500,
    "customName": false,
    "customNamePrice": 3000,
@@ -171,8 +411,8 @@
   {
    "id": "P007",
    "name": "Baby Mushroom Clicker Fidget Toy",
-   "category": "",
-   "price": 76500,
+   "category": "kantor",
+   "price": 50500,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 104.47,
@@ -191,8 +431,8 @@
   {
    "id": "P006",
    "name": "Cute Chocolate Bar Clicker Kawaii Fidget Toy",
-   "category": "",
-   "price": 52500,
+   "category": "kantor",
+   "price": 50500,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 82.8,
@@ -211,8 +451,8 @@
   {
    "id": "P005",
    "name": "Capybara clicker",
-   "category": "",
-   "price": 50500,
+   "category": "kantor",
+   "price": 38000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 61.19,
@@ -231,8 +471,8 @@
   {
    "id": "P004",
    "name": "Capybara & Baby Capy Clicker",
-   "category": "",
-   "price": 31000,
+   "category": "anak",
+   "price": 29500,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 42.26,
@@ -251,8 +491,8 @@
   {
    "id": "P003",
    "name": "Minecraft TNT Clicker & Keychain",
-   "category": "",
-   "price": 29000,
+   "category": "anak",
+   "price": 32000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 32.48,
@@ -271,8 +511,8 @@
   {
    "id": "P002",
    "name": "Tic-Tac-Toe Keychain– Mini Fidget Game",
-   "category": "",
-   "price": 18500,
+   "category": "anak",
+   "price": 18000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 21.64,
@@ -294,7 +534,7 @@
    "id": "P001",
    "name": "Bikerboy Key Chain",
    "category": "motor",
-   "price": 55000,
+   "price": 39500,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 69.72,
@@ -312,5 +552,6 @@
    "createdAt": "2026-12-05",
    "moments": []
   }
- ]
+ ],
+ "build": "569ff2cd73"
 }

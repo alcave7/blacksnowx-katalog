@@ -27,7 +27,21 @@ async function init() {
   renderHero(); renderBatch(); renderMoments(); renderPromo(); renderOccasions(); renderLists(); renderTesti(); renderBar();
   $('#origin').textContent = D.shop.origin || 'Cibubur';
   openFromHash();
+  checkFresh(D);
 }
+
+// Halaman dari cache (GitHub Pages: 10 menit; WhatsApp juga suka membuka tab lama) dimuat ulang sekali
+// bila katalog sudah diterbitkan ulang. Nomor versi ditulis saat terbit (admin.py stamp_build).
+const BUILD = document.querySelector('meta[name="build"]')?.content;
+async function checkFresh(d) {
+  if (!BUILD) return; // pratinjau lokal
+  try { d ??= await (await fetch('data.json', { cache: 'no-store' })).json(); } catch { return; }
+  if (!d.build || d.build === BUILD || sessionStorage.getItem('bsx-build') === d.build) return;
+  sessionStorage.setItem('bsx-build', d.build); // jaga-jaga: paling banyak sekali per versi
+  location.replace(location.pathname + '?v=' + d.build + location.hash); // alamat baru = pasti tidak dari cache
+}
+addEventListener('pageshow', e => { if (e.persisted) checkFresh(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkFresh(); });
 
 function renderHero() {
   const sh = D.shop;
