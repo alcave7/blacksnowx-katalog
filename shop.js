@@ -72,9 +72,10 @@
     };
   }
 
-  function buildWaMessage(sum, cart, products, shop, ship = {}) {
+  function buildWaMessage(sum, cart, products, shop, ship = {}, buyer = {}) {
     const byId = Object.fromEntries(products.map(p => [p.id, p]));
     const out = [`Halo ${shop.name}, saya mau pesan${shop.batch && shop.batch.name ? ` (${shop.batch.name})` : ''}:`, ''];
+    if (buyer.code) out.splice(1, 0, `Kode pesanan: ${buyer.code}`);
     for (const l of sum.lines) {
       const p = byId[l.id];
       let s = `${l.qty}× ${p.name} (${p.id})`;
@@ -89,8 +90,33 @@
     if (ship.method === 'ambil') out.push(`Pengiriman: ambil sendiri di ${shop.origin || 'lokasi penjual'}`);
     else if (ship.method === 'instan') out.push('Pengiriman: kurir instan (GoSend/Grab), ongkir dihitung saat chat');
     else if (zone) out.push(`Kirim ke: ${zone.name}, kurir reguler`, `Perkiraan ongkir: ${rp(sum.shipping)} (paket ± ${sum.shipKg} kg), mohon cek dulu`);
-    out.push(`Total perkiraan: ${rp(sum.total)}`, '', 'Nama:', 'Alamat:');
+    out.push(`Total perkiraan: ${rp(sum.total)}`, '', `Nama: ${buyer.name || ''}`);
+    if (ship.method !== 'ambil') out.push(`Alamat: ${buyer.address || ''}`);
+    if (buyer.link) out.push('', `Rekap pesanan: ${buyer.link}`);
     return out.join('\n');
+  }
+
+  // Pesanan dalam link (tanpa server): {k kode, t waktu, n nama, a alamat, s pengiriman, l isi keranjang}.
+  // Isi link datang dari pembeli: selalu diperiksa ulang; harga dihitung dari katalog, bukan dari link.
+  const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const orderCode = (now = new Date(), rnd = Math.random) => 'BSX-' + String(now.getDate()).padStart(2, '0')
+    + String(now.getMonth() + 1).padStart(2, '0') + '-' + Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(rnd() * CODE_CHARS.length)]).join('');
+  const toB64u = s => (typeof btoa === 'function' ? btoa(unescape(encodeURIComponent(s))) : Buffer.from(s, 'utf8').toString('base64'))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const fromB64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); return typeof atob === 'function' ? decodeURIComponent(escape(atob(s))) : Buffer.from(s, 'base64').toString('utf8'); };
+  const encodeOrder = o => toB64u(JSON.stringify(o));
+  function decodeOrder(str, products) {
+    let o;
+    try { o = JSON.parse(fromB64u(String(str))); } catch { return null; }
+    if (!o || typeof o !== 'object' || !/^BSX-\d{4}-[A-Z0-9]{4}$/.test(o.k) || !Array.isArray(o.l)) return null;
+    const ids = new Set(products.map(p => p.id));
+    const txt = (v, n) => String(v ?? '').slice(0, n);
+    const l = o.l.filter(x => x && ids.has(x.id) && Number.isInteger(x.qty) && x.qty > 0 && x.qty < 1000)
+      .map(x => ({ id: x.id, qty: x.qty, ...(x.color ? { color: txt(x.color, 30) } : {}), ...(x.name ? { name: txt(x.name, 40) } : {}) }));
+    const s = o.s || {};
+    const method = ['reguler', 'ambil', 'instan'].includes(s.method) ? s.method : 'reguler';
+    const t = isNaN(new Date(o.t)) ? new Date().toISOString() : new Date(o.t).toISOString();
+    return l.length ? { k: o.k, t, n: txt(o.n, 60), a: txt(o.a, 300), s: { method, zone: Number.isInteger(s.zone) ? s.zone : null }, l } : null;
   }
 
   const isNew = (p, now = new Date()) => !!p.createdAt && (now - new Date(p.createdAt)) / 864e5 <= 14;
@@ -100,6 +126,6 @@
     .filter(m => m.start && m.end && m.start <= today(now) && today(now) <= m.end && products.some(p => (p.moments || []).includes(m.id)))
     .sort((a, b) => a.start.localeCompare(b.start));
 
-  const api = { activeMoments, rp, normalizeWa, encodeWa, decodeWa, unitPrice, lineTotal, cartSummary, describeReward, buildWaMessage, isNew };
+  const api = { activeMoments, rp, normalizeWa, encodeWa, decodeWa, unitPrice, lineTotal, cartSummary, describeReward, buildWaMessage, isNew, orderCode, encodeOrder, decodeOrder };
   if (typeof module !== 'undefined') module.exports = api; else root.Shop = api;
 })(this);

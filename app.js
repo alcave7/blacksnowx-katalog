@@ -8,7 +8,7 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } },
 };
 
-let D, byId, cart, ship, moments = [], filter = null, query = '';
+let D, byId, cart, ship, buyer, moments = [], filter = null, query = '';
 
 const photo = p => (p.images && p.images[0]) || p.preview || '';
 
@@ -22,6 +22,7 @@ async function init() {
   byId = Object.fromEntries(D.products.map(p => [p.id, p]));
   cart = store.get('bsx-cart', []).filter(l => byId[l.id] && l.qty > 0); // produk yang sudah dihapus dibuang
   ship = store.get('bsx-ship', { method: 'reguler', zone: null });
+  buyer = { name: '', address: '', ...store.get('bsx-buyer', {}) };
   moments = S.activeMoments(D.shop.moments, D.products);
   renderHero(); renderBatch(); renderMoments(); renderPromo(); renderOccasions(); renderLists(); renderTesti(); renderBar();
   $('#origin').textContent = D.shop.origin || 'Cibubur';
@@ -275,6 +276,10 @@ function renderCart() {
         <label><input type="radio" name="m" value="instan" ${ship.method === 'instan' ? 'checked' : ''}><span>Kurir instan (GoSend/Grab)<small>Ongkir dihitung saat chat</small></span></label>
       </div>
       <p class="note warn">Ongkir di sini hanya perkiraan. Cek dulu: ongkir pasti kami konfirmasi lewat chat.</p></div>
+    <div class="ship buyer"><p class="lab">Data pemesan</p>
+      <label for="bName">Nama</label><input id="bName" autocomplete="name" maxlength="60" value="${esc(buyer.name)}">
+      ${ship.method === 'ambil' ? '' : `<label for="bAddr">Alamat lengkap pengiriman</label><textarea id="bAddr" autocomplete="street-address" rows="3" maxlength="300" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos">${esc(buyer.address)}</textarea>`}
+      <p class="note warn" id="bErr" role="alert" hidden></p></div>
     <div class="sum"><span>Subtotal (${s.pcs} pcs)</span><span>${S.rp(s.subtotal)}</span></div>
     ${s.discount ? `<div class="sum disc"><span>${esc(s.promo.name)}</span><span>-${S.rp(s.discount)}</span></div>` : ''}
     <div class="sum"><span>Perkiraan ongkir${s.shipping ? ` (± ${s.shipKg} kg)` : ''}</span><span>${s.shipping === null ? (ship.method === 'instan' ? 'saat chat' : 'pilih wilayah') : S.rp(s.shipping)}</span></div>
@@ -291,7 +296,20 @@ function renderCart() {
   dlg.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { dlg.close(); openProduct(b.dataset.up); });
   dlg.querySelectorAll('input[name=m]').forEach(r => r.onchange = () => { ship.method = r.value; save(); });
   const z = $('#zone'); if (z) z.onchange = () => { ship.zone = z.value === '' ? null : +z.value; save(); };
-  $('#send').onclick = () => openWa(S.buildWaMessage(summary(), cart, D.products, D.shop, ship));
+  // ketik tidak menggambar ulang keranjang (kursor tidak lompat); cukup disimpan
+  $('#bName').oninput = e => { buyer.name = e.target.value; store.set('bsx-buyer', buyer); };
+  if ($('#bAddr')) $('#bAddr').oninput = e => { buyer.address = e.target.value; store.set('bsx-buyer', buyer); };
+  $('#send').onclick = sendOrder;
+}
+
+function sendOrder() {
+  const name = buyer.name.trim(), address = ship.method === 'ambil' ? '' : buyer.address.trim();
+  const bad = !name ? ['#bName', 'Isi nama dulu, supaya pesanan mudah dicari.'] : ship.method !== 'ambil' && !address ? ['#bAddr', 'Isi alamat pengiriman dulu.'] : null;
+  if (bad) { const e = $('#bErr'); e.textContent = bad[1]; e.hidden = false; $(bad[0]).focus(); return; }
+  const code = S.orderCode();
+  const order = { k: code, t: new Date().toISOString(), n: name, a: address, s: { method: ship.method, zone: ship.zone }, l: cart };
+  const link = new URL('order.html', shopUrl()).href + '#o=' + S.encodeOrder(order);
+  openWa(S.buildWaMessage(summary(), cart, D.products, D.shop, ship, { code, name, address, link }));
 }
 
 function openWa(text) {

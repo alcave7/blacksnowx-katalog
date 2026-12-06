@@ -221,3 +221,16 @@ legend, .lab { font-weight: 800; font-size: 15px; margin-bottom: 8px; padding: 0
 
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; background: #000; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 60; pointer-events: none; transition: .25s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* data pemesan di keranjang */
+.buyer label { display: block; font-weight: 700; font-size: 14px; margin: 8px 0 4px; }
+.buyer input, .buyer textarea { width: 100%; min-height: 48px; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; font: inherit; font-size: 16px; }
+.buyer input:focus, .buyer textarea:focus { border-color: #000; outline: none; }
+.buyer textarea { resize: vertical; }
+/* halaman rekap pesanan */
+.order { max-width: 560px; margin: 0 auto; }
+.order .sheet { background: var(--card); border-radius: 24px; margin: 8px 12px 24px; padding: 18px; }
+.otitle { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 2px 0; }
+.who { margin: 0 0 4px; line-height: 1.45; }
+.order .ship { background: var(--snow); margin: 12px 0; }
+.obtns { display: grid; gap: 8px; margin-top: 14px; }
+.obtns .btn { text-align: center; padding: 8px 18px; }
