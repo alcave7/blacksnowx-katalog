@@ -129,6 +129,26 @@
  },
  "products": [
   {
+   "id": "P022",
+   "name": "Magic Campfire Led Lamp for MH001 and E27 mount",
+   "category": "",
+   "price": 145000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 354.66,
+   "size": [
+    81.5,
+    93.4,
+    214
+   ],
+   "poDays": 3,
+   "images": [],
+   "preview": "pv-f5f627d49b.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-06",
+   "moments": []
+  },
+  {
    "id": "P021",
    "name": "Racing Seat Phone Holder",
    "category": "",
@@ -382,7 +402,9 @@
     39.6
    ],
    "poDays": 3,
-   "images": [],
+   "images": [
+    "d295c755ae40.webp"
+   ],
    "preview": "pv-7f793f2c2c.webp",
    "bestseller": false,
    "createdAt": "2026-12-06",
@@ -444,26 +466,6 @@
    "poDays": 3,
    "images": [],
    "preview": "pv-5a2f681fbf.webp",
-   "bestseller": false,
-   "createdAt": "2026-12-06",
-   "moments": []
-  },
-  {
-   "id": "P005",
-   "name": "Capybara clicker",
-   "category": "kantor",
-   "price": 38000,
-   "customName": false,
-   "customNamePrice": 3000,
-   "grams": 61.19,
-   "size": [
-    35,
-    39.2,
-    22.4
-   ],
-   "poDays": 3,
-   "images": [],
-   "preview": "pv-793dab3299.webp",
    "bestseller": false,
    "createdAt": "2026-12-06",
    "moments": []
@@ -545,7 +547,7 @@
    ],
    "poDays": 3,
    "images": [
-    "cb533f6f899f.webp"
+    "84f64d39f5c0.webp"
    ],
    "preview": "pv-a583e45ffb.webp",
    "bestseller": false,
@@ -553,5 +555,5 @@
    "moments": []
   }
  ],
- "build": "569ff2cd73"
+ "build": "4238a3ebe7"
 }
