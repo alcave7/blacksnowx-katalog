@@ -163,11 +163,34 @@
  },
  "products": [
   {
+   "id": "P024",
+   "name": "Dragon Flame Lamp",
+   "category": "",
+   "type": "",
+   "price": 80000,
+   "customName": false,
+   "customNamePrice": 3000,
+   "grams": 133.7,
+   "size": [
+    66.6,
+    140.2,
+    137.2
+   ],
+   "poDays": 3,
+   "images": [
+    "35dfb24300f5.webp"
+   ],
+   "preview": "pv-54a69bf314.webp",
+   "bestseller": false,
+   "createdAt": "2026-12-08",
+   "moments": []
+  },
+  {
    "id": "P022",
    "name": "Magic Campfire Lamp",
    "category": "",
    "type": "lamp",
-   "price": 145000,
+   "price": 190000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 354.66,
@@ -176,7 +199,7 @@
     93.4,
     214
    ],
-   "poDays": 3,
+   "poDays": 4,
    "images": [
     "427c7408fa20.webp"
    ],
@@ -245,7 +268,7 @@
     33.2,
     57.4
    ],
-   "poDays": 3,
+   "poDays": 5,
    "images": [
     "412c675381c5.webp"
    ],
@@ -283,8 +306,8 @@
    "category": "",
    "type": "organizer",
    "price": 52500,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 138.19,
    "size": [
     206,
@@ -305,9 +328,9 @@
    "name": "Clickers Alphabet",
    "category": "",
    "type": "clickers",
-   "price": 25000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "price": 20000,
+   "customName": true,
+   "customNamePrice": 0,
    "grams": 270.84,
    "size": [
     128.8,
@@ -351,7 +374,7 @@
    "name": "Sofa Phone Holder",
    "category": "",
    "type": "phone-holder",
-   "price": 35000,
+   "price": 42000,
    "customName": false,
    "customNamePrice": 3000,
    "grams": 96.93,
@@ -375,8 +398,8 @@
    "category": "kantor",
    "type": "phone-holder",
    "price": 65000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 157.11,
    "size": [
     166.9,
@@ -398,8 +421,8 @@
    "category": "anak",
    "type": "key-chain",
    "price": 14500,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 13.26,
    "size": [
     56.2,
@@ -444,8 +467,8 @@
    "category": "kantor",
    "type": "clickers",
    "price": 45000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 82.8,
    "size": [
     124.4,
@@ -490,8 +513,8 @@
    "category": "anak",
    "type": "clickers",
    "price": 25000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 32.48,
    "size": [
     73,
@@ -513,8 +536,8 @@
    "category": "anak",
    "type": "key-chain",
    "price": 15000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 21.64,
    "size": [
     53.4,
@@ -536,8 +559,8 @@
    "category": "motor",
    "type": "key-chain",
    "price": 35000,
-   "customName": false,
-   "customNamePrice": 3000,
+   "customName": true,
+   "customNamePrice": null,
    "grams": 69.72,
    "size": [
     36.8,
@@ -554,5 +577,5 @@
    "moments": []
   }
  ],
- "build": "fe08566555"
+ "build": "504d07eeb7"
 }
