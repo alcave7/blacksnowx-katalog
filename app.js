@@ -8,7 +8,7 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* mode privat */ } },
 };
 
-let D, byId, cart, ship, buyer, moments = [], filter = null, query = '';
+let D, byId, cart, ship, buyer, moments = [], filter = null, typeFilter = null, query = '';
 
 const photo = p => (p.images && p.images[0]) || p.preview || '';
 
@@ -85,6 +85,13 @@ function renderOccasions() {
     const b = e.target.closest('.cat'); if (!b) return;
     filter = b.dataset.cat || null; renderLists();
   };
+  const types = (D.shop.types || []).map(t => [t, D.products.filter(p => p.type === t.id).length]).filter(([, n]) => n);
+  $('#types').hidden = !types.length;
+  $('#types').innerHTML = types.map(([t, n]) => `<button class="cat" data-type="${esc(t.id)}" aria-pressed="false">${esc(t.name)}<small>${n}</small></button>`).join('');
+  $('#types').onclick = e => {
+    const b = e.target.closest('.cat'); if (!b) return;
+    typeFilter = typeFilter === b.dataset.type ? null : b.dataset.type; renderLists(); // klik lagi = batal
+  };
   $('#sort').onchange = $('#band').onchange = renderLists;
 }
 
@@ -135,11 +142,11 @@ function card(p) {
 
 function renderLists() {
   const best = D.products.filter(p => p.bestseller).slice(0, 4);
-  $('#bestWrap').hidden = !best.length || !!filter || !!query || !!$('#band').value;
+  $('#bestWrap').hidden = !best.length || !!filter || !!typeFilter || !!query || !!$('#band').value;
   $('#best').innerHTML = best.map(card).join('');
   const q = query.toLowerCase();
   const [lo, hi] = ($('#band').value || '0-').split('-').map(v => (v === '' ? Infinity : +v));
-  const list = D.products.filter(p => (!filter || (filter === PROMO ? onSale(p) : p.category === filter)) &&(!q || p.name.toLowerCase().includes(q))
+  const list = D.products.filter(p => (!filter || (filter === PROMO ? onSale(p) : p.category === filter)) && (!typeFilter || p.type === typeFilter) && (!q || p.name.toLowerCase().includes(q))
     && p.price >= lo && p.price < hi).sort(SORTS[$('#sort').value] || SORTS.new);
   $('#grid').innerHTML = list.map(card).join('');
   $('#empty').hidden = list.length > 0;
@@ -147,9 +154,11 @@ function renderLists() {
   $('#empty').textContent = cat && !D.products.some(p => p.category === filter)
     ? `Produk ${cat.name.toLowerCase()} segera hadir. Mau pesan duluan? Tanya kami lewat WhatsApp.`
     : 'Belum ada produk yang cocok. Coba kata lain atau tanya kami lewat WhatsApp.';
-  $('#allTitle').textContent = filter === PROMO ? 'Lagi promo' : cat ? cat.name : 'Semua produk';
-  $('#clearFilter').hidden = !filter && !$('#band').value;
-  document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-pressed', (b.dataset.cat || null) === filter));
+  const type = (D.shop.types || []).find(t => t.id === typeFilter);
+  $('#allTitle').textContent = [filter === PROMO ? 'Lagi promo' : cat ? cat.name : !type && 'Semua produk', type && type.name].filter(Boolean).join(', ');
+  $('#clearFilter').hidden = !filter && !typeFilter && !$('#band').value;
+  document.querySelectorAll('#cats .cat').forEach(b => b.setAttribute('aria-pressed', (b.dataset.cat || null) === filter));
+  document.querySelectorAll('#types .cat').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === typeFilter));
 }
 
 function renderTesti() {
@@ -339,7 +348,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id);
 });
 $('#openCart').onclick = () => { renderCart(); $('#cartDlg').showModal(); };
-$('#clearFilter').onclick = () => { filter = null; $('#band').value = ''; renderLists(); };
+$('#clearFilter').onclick = () => { filter = typeFilter = null; $('#band').value = ''; renderLists(); };
 $('#openSearch').onclick = () => { $('#searchBox').hidden = false; $('#semua').scrollIntoView(); $('#q').focus({ preventScroll: true }); };
 $('#q').oninput = e => { query = e.target.value.trim(); renderLists(); };
 $('#shareTop').onclick = $('#shareBottom').onclick = shareShop;

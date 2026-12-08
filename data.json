@@ -29,6 +29,40 @@
     "name": "Komunitas"
    }
   ],
+  "types": [
+   {
+    "id": "lamp",
+    "name": "Lamp"
+   },
+   {
+    "id": "clickers",
+    "name": "Clickers"
+   },
+   {
+    "id": "magnetic",
+    "name": "Magnetic"
+   },
+   {
+    "id": "figure",
+    "name": "Figure"
+   },
+   {
+    "id": "key-chain",
+    "name": "Key Chain"
+   },
+   {
+    "id": "toys",
+    "name": "Toys"
+   },
+   {
+    "id": "phone-holder",
+    "name": "Phone Holder"
+   },
+   {
+    "id": "organizer",
+    "name": "Organizer"
+   }
+  ],
   "testimonials": [],
   "moments": [
    {
@@ -132,6 +166,7 @@
    "id": "P022",
    "name": "Magic Campfire Lamp",
    "category": "",
+   "type": "lamp",
    "price": 145000,
    "customName": false,
    "customNamePrice": 3000,
@@ -154,6 +189,7 @@
    "id": "P021",
    "name": "Racing Seat Phone Holder",
    "category": "",
+   "type": "phone-holder",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -176,6 +212,7 @@
    "id": "P020",
    "name": "Sakura Fidget Keychain",
    "category": "",
+   "type": "key-chain",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -198,6 +235,7 @@
    "id": "P018",
    "name": "Magnetic UFO",
    "category": "",
+   "type": "magnetic",
    "price": 190000,
    "customName": false,
    "customNamePrice": 3000,
@@ -220,6 +258,7 @@
    "id": "P017",
    "name": "Marshmallow Cocoa Clicker ",
    "category": "",
+   "type": "clickers",
    "price": 15500,
    "customName": false,
    "customNamePrice": 3000,
@@ -242,6 +281,7 @@
    "id": "P015",
    "name": "Personalized Desk Organizer (Custom)",
    "category": "",
+   "type": "organizer",
    "price": 52500,
    "customName": false,
    "customNamePrice": 3000,
@@ -264,6 +304,7 @@
    "id": "P014",
    "name": "Clickers Alphabet",
    "category": "",
+   "type": "clickers",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -286,6 +327,7 @@
    "id": "P013",
    "name": "Cat Phone Holder ",
    "category": "",
+   "type": "phone-holder",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -308,6 +350,7 @@
    "id": "P012",
    "name": "Sofa Phone Holder",
    "category": "",
+   "type": "phone-holder",
    "price": 35000,
    "customName": false,
    "customNamePrice": 3000,
@@ -330,6 +373,7 @@
    "id": "P009",
    "name": "Astronaut phone holder",
    "category": "kantor",
+   "type": "phone-holder",
    "price": 65000,
    "customName": false,
    "customNamePrice": 3000,
@@ -352,6 +396,7 @@
    "id": "P008",
    "name": "Bag Keychain",
    "category": "anak",
+   "type": "key-chain",
    "price": 14500,
    "customName": false,
    "customNamePrice": 3000,
@@ -374,6 +419,7 @@
    "id": "P007",
    "name": "Baby Mushroom Clicker Fidget Toy",
    "category": "kantor",
+   "type": "clickers",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -396,6 +442,7 @@
    "id": "P006",
    "name": "Chocolate Bar Clicker",
    "category": "kantor",
+   "type": "clickers",
    "price": 45000,
    "customName": false,
    "customNamePrice": 3000,
@@ -418,6 +465,7 @@
    "id": "P004",
    "name": "Capybara & Baby Capy Clicker",
    "category": "anak",
+   "type": "clickers",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -440,6 +488,7 @@
    "id": "P003",
    "name": "Minecraft TNT Clicker & Keychain",
    "category": "anak",
+   "type": "clickers",
    "price": 25000,
    "customName": false,
    "customNamePrice": 3000,
@@ -462,6 +511,7 @@
    "id": "P002",
    "name": "Tic-Tac-Toe Keychain– Mini Fidget Game",
    "category": "anak",
+   "type": "key-chain",
    "price": 15000,
    "customName": false,
    "customNamePrice": 3000,
@@ -484,6 +534,7 @@
    "id": "P001",
    "name": "Bikerboy Key Chain",
    "category": "motor",
+   "type": "key-chain",
    "price": 35000,
    "customName": false,
    "customNamePrice": 3000,
@@ -503,5 +554,5 @@
    "moments": []
   }
  ],
- "build": "062de85ff9"
+ "build": "fe08566555"
 }

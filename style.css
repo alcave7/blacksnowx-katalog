@@ -103,6 +103,7 @@ main { max-width: 1080px; margin: 0 auto; padding-bottom: 110px; }
 @media (min-width: 760px) {
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .pick { grid-template-columns: 190px 200px; }
+  #types { grid-column: 1 / -1; grid-row: 2; }
 }
 
 .search { padding: 0 var(--pad) 12px; }
